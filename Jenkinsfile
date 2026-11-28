@@ -2,10 +2,9 @@ pipeline {
     agent any
 
     environment {
-        IMAGE_NAME     = 'takobas/demo_ci'   // Docker image name
-        CONTAINER_NAME = 'demo_ci'           // container name
-        HOST_PORT      = '8082'              // free port on the server
-    }
+        IMAGE_NAME     = 'takobas/demo_ci'
+        CONTAINER_NAME = 'demo_ci' 
+        HOST_PORT      = '8082'        
 
     stages {
         stage('Build image') {
@@ -19,8 +18,8 @@ pipeline {
             steps {
                 echo 'Deploying site ...'
                 sh '''
-                    docker stop "$CONTAINER_NAME" || true   # stop old container
-                    docker rm "$CONTAINER_NAME" || true     # remove old container
+                    docker stop "$CONTAINER_NAME" || true
+                    docker rm "$CONTAINER_NAME" || true
                     docker run -d --name "$CONTAINER_NAME" --restart=always \
                         -p "$HOST_PORT:80" "$IMAGE_NAME:$BUILD_NUMBER"
                 '''
