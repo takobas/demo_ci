@@ -2,9 +2,11 @@ pipeline {
     agent any
 
     environment {
-        IMAGE_NAME     = 'takobas/demo_ci'
-        CONTAINER_NAME = 'demo_ci'
-        HOST_PORT      = '8090'
+        IMAGE_NAME         = 'takobas/demo_ci'
+        CONTAINER_NAME     = 'demo_ci'
+        HOST_PORT          = '8090'
+        TELEGRAM_BOT_TOKEN = credentials('TELEGRAM_TOKEN')   // bot token from Jenkins Credentials
+        TELEGRAM_CHAT_ID   = credentials('CHAT_ID')          // chat id from Jenkins Credentials
     }
 
     stages {
@@ -34,7 +36,7 @@ pipeline {
             }
         }
     }
-}
+
     post {
         always {
             script {
