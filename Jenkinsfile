@@ -22,7 +22,7 @@ pipeline {
                     docker stop "$CONTAINER_NAME" || true
                     docker rm "$CONTAINER_NAME" || true
                     docker run -d --name "$CONTAINER_NAME" --restart=always \
-                        -p "$HOST_PORT:80" "$IMAGE_NAME:$BUILD_NUMBER"
+                        -p "$HOST_PORT:8082" "$IMAGE_NAME:$BUILD_NUMBER"
                 '''
             }
         }
