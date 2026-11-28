@@ -4,7 +4,8 @@ pipeline {
     environment {
         IMAGE_NAME     = 'takobas/demo_ci'
         CONTAINER_NAME = 'demo_ci' 
-        HOST_PORT      = '8082'        
+        HOST_PORT      = '8082'
+    }
 
     stages {
         stage('Build image') {
