@@ -35,3 +35,24 @@ pipeline {
         }
     }
 }
+    post {
+        always {
+            script {
+                // currentResult is always set (SUCCESS / FAILURE / UNSTABLE / ABORTED)
+                def message = currentBuild.currentResult == 'SUCCESS' ?
+                    "✅ Build completed: ${env.JOB_NAME} #${env.BUILD_NUMBER}" :
+                    "❌ Build ${currentBuild.currentResult}: ${env.JOB_NAME} #${env.BUILD_NUMBER}"
+                // write message to file in UTF-8 so emoji are not broken
+                writeFile file: 'tg_message.txt', text: message, encoding: 'UTF-8'
+            }
+            // single quotes: token is expanded by shell, not printed by Groovy
+            // Telegram answer is printed to log: "ok":true or the error reason
+            sh '''
+                curl -s -X POST "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendMessage" \
+                    --data-urlencode "chat_id=$TELEGRAM_CHAT_ID" \
+                    --data-urlencode "text@tg_message.txt" || true
+                echo
+            '''
+        }
+    }
+}
