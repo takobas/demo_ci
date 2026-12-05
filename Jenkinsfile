@@ -56,5 +56,14 @@ pipeline {
                 echo
             '''
         }
-    }
-}
+stage('Push to Docker Hub') {
+    steps {
+        withCredentials([usernamePassword(credentialsId: '10dc093b-3121-4a59-8371-0776508c08ee',
+                usernameVariable: 'DH_USER', passwordVariable: 'DH_PASS')]) {
+            sh '''
+              echo "$DH_PASS" | docker login -u "$DH_USER" --password-stdin
+              docker push $IMAGE:$BUILD_NUMBER
+              docker push $IMAGE:latest
+            '''
+        }
+    
